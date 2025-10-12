@@ -1,0 +1,96 @@
+{
+	"info": {
+		"_postman_id": "97103c95-6a51-4201-9d4d-c0c6a2bb7ab2",
+		"name": "sistema-cobranca",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "34569714"
+	},
+	"item": [
+		{
+			"name": "devedores",
+			"item": [
+				{
+					"name": "buscar todos",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"nome\" : \"Yasmin\",\r\n    \"email\" : \"yasmin@gmailcom\",\r\n    \"valorDivida\" : 200.69,\r\n    \"dataVencimento\" : \"2025-10-20\"\r\n}"
+						},
+						"url": {
+							"raw": "localhost:8080/devedores/todos",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"devedores",
+								"todos"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "atualizar data",
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"dataVencimento\": \"2025-10-25\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "localhost:8080/devedores/yasmin",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"devedores",
+								"yasmin"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "registrar",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"nome\" : \"Yasmin\",\r\n    \"email\" : \"yasmin@gmailcom\",\r\n    \"valorDivida\" : 200.69,\r\n    \"dataVencimento\" : \"2025-10-20\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "localhost:8080/devedores",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"devedores"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
