@@ -73,13 +73,14 @@ document.getElementById('form-cadastro').addEventListener('submit', async functi
     const partesData = dataSelecionadaString.split('-').map(Number);
     const dataSelecionada = new Date(Date.UTC(partesData[0], partesData[1] - 1, partesData[2]));
 
+    /*
     // 4. Compara se a data selecionada é anterior a hoje
     if (dataSelecionada < hoje) {
         // Se for, mostra o alerta de erro e para a execução da função aqui.
         alert('Erro: A data de vencimento não pode ser uma data anterior ao dia atual. Por favor, selecione uma data válida.');
         return; // Impede que o resto do código seja executado
     }
-
+*/
     // --- FIM DA NOVA VERIFICAÇÃO DE DATA ---
 
     // Se a data for válida, o código continua normalmente...
@@ -171,14 +172,14 @@ document.getElementById('tabela-devedores').addEventListener('click', function(e
         hoje.setHours(0, 0, 0, 0);
         const partesData = novaData.split('-').map(Number);
         const dataSelecionada = new Date(Date.UTC(partesData[0], partesData[1] - 1, partesData[2]));
-
+/*
         if (dataSelecionada < hoje) {
             alert('Erro: A nova data de vencimento não pode ser uma data passada.');
             return;
         }
-
+*/
         // 5. Chama a função que realmente faz a chamada para a API
-        atualizarDataVencimento(nomeDevedor, novaData);
+        atualizarDataVencimento(nomeDevedor, dataSelecionada);
     }
 });
 

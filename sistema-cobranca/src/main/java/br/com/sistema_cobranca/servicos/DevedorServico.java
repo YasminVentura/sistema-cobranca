@@ -9,6 +9,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Service
@@ -41,5 +42,11 @@ public class DevedorServico {
         } else {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Devedor não encontrado");
         }
+    }
+
+    public List<Devedor> buscarVencidos(LocalDate dataAtual) {
+        return devedorRepositorio.listarDevedores().stream()
+                .filter(d -> d.getDataVencimento().isEqual(dataAtual))
+                .toList();
     }
 }
