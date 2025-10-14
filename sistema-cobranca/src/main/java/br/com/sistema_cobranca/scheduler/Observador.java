@@ -3,7 +3,6 @@ package br.com.sistema_cobranca.scheduler;
 import br.com.sistema_cobranca.entidades.Devedor;
 import br.com.sistema_cobranca.servicos.DevedorServico;
 import br.com.sistema_cobranca.servicos.EmailService;
-import org.springframework.scheduling.annotation.Async;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
@@ -26,7 +25,6 @@ public class Observador {
         this.emailService = emailService;
     }
 
-    @Async
     @Scheduled(fixedRate = 10000)
     public void verificarVencimentos() {
         LocalDate hoje = LocalDate.now();

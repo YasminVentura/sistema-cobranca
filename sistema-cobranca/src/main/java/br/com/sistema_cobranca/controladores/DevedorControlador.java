@@ -7,12 +7,11 @@ import br.com.sistema_cobranca.servicos.DevedorServico;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
-@Controller
+@RestController
 @RequestMapping("devedores")
 public class DevedorControlador {
 
@@ -27,7 +26,7 @@ public class DevedorControlador {
         return ResponseEntity.status(HttpStatus.CREATED).body(devedorServico.registrarDevedor(devedor));
     }
 
-    @GetMapping("todos")
+    @GetMapping
     public ResponseEntity<List<Devedor>> listarDevedores(){
         return ResponseEntity.ok(devedorServico.buscarTodosDevedores());
     }
