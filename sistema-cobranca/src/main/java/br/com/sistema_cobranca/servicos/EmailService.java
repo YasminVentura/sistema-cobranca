@@ -19,17 +19,10 @@ public class EmailService {
         msg.setFrom("agiota-api@company.com");
         msg.setTo(devedor.getEmail());
         msg.setSubject("Cobrança de Dívida");
-        msg.setText(this.gerarMensagem(devedor));
-        mailSender.send(msg);
-    }
-
-    private String gerarMensagem(Devedor devedor) {
-        return String.format("Olá, %s! \n" +
-                        "Sua dívida de R$ %.2f venceu em (%s) \n" +
-                        "Favor regularizar o pagamento o quanto antes\n\n" +
-                        "Atenciosamente,\nAgiota",
+        msg.setText(String.format("Olá, %s! Sua dívida de R$ %.2f venceu em %s.",
                 devedor.getNome(),
                 devedor.getValorDivida(),
-                devedor.getDataVencimento());
+                devedor.getDataVencimento()));
+        mailSender.send(msg);
     }
 }

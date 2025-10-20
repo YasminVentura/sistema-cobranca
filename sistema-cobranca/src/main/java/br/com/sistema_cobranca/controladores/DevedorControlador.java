@@ -22,17 +22,18 @@ public class DevedorControlador {
     }
 
     @PostMapping
-    public ResponseEntity<Devedor> criarDevedor (@RequestBody @Valid DevedorDTO devedor){
+    public ResponseEntity<Devedor> criarDevedor(@RequestBody @Valid DevedorDTO devedor) {
         return ResponseEntity.status(HttpStatus.CREATED).body(devedorServico.registrarDevedor(devedor));
     }
 
-    @GetMapping
-    public ResponseEntity<List<Devedor>> listarDevedores(){
+    @GetMapping("todos")
+    public ResponseEntity<List<Devedor>> listarDevedores() {
         return ResponseEntity.ok(devedorServico.buscarTodosDevedores());
     }
 
     @PatchMapping("{nomeDevedor}")
-    public ResponseEntity<?> atualizarDataVencimento(@PathVariable String nomeDevedor, @RequestBody @Valid UpDataVencimentoDTO dataVencimento){
+    public ResponseEntity<?> atualizarDataVencimento(@PathVariable String nomeDevedor,
+            @RequestBody @Valid UpDataVencimentoDTO dataVencimento) {
         return devedorServico.atualizarDataVencimento(nomeDevedor, dataVencimento);
     }
 }
