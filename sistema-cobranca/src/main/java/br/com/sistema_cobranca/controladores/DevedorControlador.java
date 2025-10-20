@@ -26,7 +26,7 @@ public class DevedorControlador {
         return ResponseEntity.status(HttpStatus.CREATED).body(devedorServico.registrarDevedor(devedor));
     }
 
-    @GetMapping("todos")
+    @GetMapping()
     public ResponseEntity<List<Devedor>> listarDevedores() {
         return ResponseEntity.ok(devedorServico.buscarTodosDevedores());
     }
